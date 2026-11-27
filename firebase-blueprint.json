@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Profile": {
+      "path": "profiles/{userId}",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "username": { "type": "string", "maxLength": 30 },
+          "displayName": { "type": "string", "maxLength": 50 },
+          "bio": { "type": "string", "maxLength": 300 },
+          "avatarUrl": { "type": ["string", "null"] },
+          "bannerUrl": { "type": ["string", "null"] },
+          "createdAt": { "type": "string" }
+        },
+        "required": ["id", "username", "displayName"]
+      }
+    },
+    "World": {
+      "path": "worlds/{worldId}",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string", "maxLength": 60 },
+          "slug": { "type": "string", "maxLength": 60 },
+          "category": { "type": "string" },
+          "description": { "type": "string", "maxLength": 300 },
+          "coverUrl": { "type": ["string", "null"] },
+          "createdAt": { "type": "string" }
+        },
+        "required": ["id", "name", "slug", "category"]
+      }
+    },
+    "Post": {
+      "path": "posts/{postId}",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "authorId": { "type": "string" },
+          "caption": { "type": "string", "maxLength": 2000 },
+          "mediaType": { "type": "string" },
+          "mediaUrl": { "type": ["string", "null"] },
+          "audience": { "type": "string" },
+          "createdAt": { "type": "string" }
+        },
+        "required": ["id", "authorId", "caption", "audience"]
+      }
+    },
+    "IrRoom": {
+      "path": "ir_rooms/{roomId}",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string", "maxLength": 80 },
+          "category": { "type": "string" },
+          "roomType": { "type": "string" },
+          "description": { "type": "string", "maxLength": 250 },
+          "hostUsername": { "type": "string" },
+          "createdAt": { "type": "string" }
+        },
+        "required": ["id", "title", "category", "roomType", "hostUsername"]
+      }
+    }
+  },
+  "firestore": {
+    "paths": [
+      "profiles/{userId}",
+      "worlds/{worldId}",
+      "posts/{postId}",
+      "ir_rooms/{roomId}"
+    ]
+  }
+}

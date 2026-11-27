@@ -1,0 +1,6 @@
+{
+  "name": "BLIP",
+  "description": "Beyond Social Media. A next-generation social networking platform featuring BLIP Worlds and Internet Reality (IR).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
